@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dungeon Crawl — 2 Player RPG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="bg-texture"></div>
+  <div class="vignette"></div>
+
+  <!-- ══════════ HEADER ══════════ -->
+  <header class="site-header">
+    <div class="header-left">
+      <div class="title-lockup">
+        <div class="title-emblem">☠</div>
+        <div>
+          <h1 class="game-title">Dungeon Crawl</h1>
+          <p class="game-sub">A Two-Player Turn-Based Adventure</p>
+        </div>
+      </div>
+    </div>
+    <div class="header-right">
+      <button class="btn-scroll-parchment" onclick="openInstructions()">📜 How to Play</button>
+    </div>
+  </header>
+
+  <!-- ══════════ STATS ROW ══════════ -->
+  <section class="stats-row">
+
+    <div class="player-card p1-card" id="pcard-1">
+      <div class="pcard-banner p1-banner">
+        <span class="pcard-icon">⚔</span>
+        <span class="pcard-name">Player 1</span>
+        <span class="pcard-rooms" id="p1-rooms-label">0 / 20 Rooms</span>
+      </div>
+      <div class="hp-row">
+        <div class="hp-hearts" id="hp-hearts-p1"></div>
+        <span class="hp-text" id="hp-text-p1">20 HP</span>
+      </div>
+      <div class="hp-track"><div class="hp-fill p1-fill" id="hp-fill-p1"></div></div>
+      <div class="minerals-row">
+        <div class="mineral-chip" title="Copper — 1 pt each">
+          <svg viewBox="0 0 36 36" class="min-icon"><circle cx="18" cy="18" r="16" fill="#c47b2b" stroke="#7a3e0a" stroke-width="2"/><circle cx="18" cy="18" r="11" fill="#e09050"/><text x="18" y="23" text-anchor="middle" font-size="10" font-weight="bold" fill="#5c2800" font-family="serif">Cu</text></svg>
+          <span class="min-val" id="p1-copper">0</span>
+        </div>
+        <div class="mineral-chip" title="Iron — 2 pts each">
+          <svg viewBox="0 0 36 36" class="min-icon"><rect x="3" y="3" width="30" height="30" rx="5" fill="#5a7080" stroke="#2e4050" stroke-width="2"/><rect x="8" y="8" width="20" height="20" rx="3" fill="#7090a0"/><text x="18" y="23" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a3040" font-family="serif">Fe</text></svg>
+          <span class="min-val" id="p1-iron">0</span>
+        </div>
+        <div class="mineral-chip" title="Gold — 3 pts each">
+          <svg viewBox="0 0 36 36" class="min-icon"><polygon points="18,2 34,13 34,23 18,34 2,23 2,13" fill="#e8b820" stroke="#a07800" stroke-width="2"/><polygon points="18,8 29,16 29,22 18,30 7,22 7,16" fill="#ffd700"/><text x="18" y="23" text-anchor="middle" font-size="10" font-weight="bold" fill="#6b4e00" font-family="serif">Au</text></svg>
+          <span class="min-val" id="p1-gold">0</span>
+        </div>
+        <div class="mineral-chip" title="Diamond — 5 pts each">
+          <svg viewBox="0 0 36 36" class="min-icon"><polygon points="18,2 33,13 27,34 9,34 3,13" fill="#90d8f0" stroke="#30a8d0" stroke-width="1.5"/><polygon points="18,2 33,13 18,9 3,13" fill="#c8f0ff"/><polygon points="18,9 33,13 27,34 18,34" fill="#60c0e0"/><polygon points="18,9 3,13 9,34 18,34" fill="#a8e4f8"/></svg>
+          <span class="min-val" id="p1-diamond">0</span>
+        </div>
+        <div class="score-chip">
+          <span class="score-label">Score</span>
+          <span class="score-val" id="p1-score">0</span>
+        </div>
+      </div>
+      <div class="status-tag" id="status-p1"></div>
+    </div>
+
+    <!-- CENTRE ORB -->
+    <div class="centre-orb-wrap">
+      <div class="turn-orb" id="turn-orb">
+        <div class="orb-glow"></div>
+        <div class="orb-body">
+          <div class="orb-player-id" id="orb-pid">P1</div>
+          <div class="orb-sub">Turn</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="player-card p2-card" id="pcard-2">
+      <div class="pcard-banner p2-banner">
+        <span class="pcard-icon">🛡</span>
+        <span class="pcard-name">Player 2</span>
+        <span class="pcard-rooms" id="p2-rooms-label">0 / 20 Rooms</span>
+      </div>
+      <div class="hp-row">
+        <div class="hp-hearts" id="hp-hearts-p2"></div>
+        <span class="hp-text" id="hp-text-p2">20 HP</span>
+      </div>
+      <div class="hp-track"><div class="hp-fill p2-fill" id="hp-fill-p2"></div></div>
+      <div class="minerals-row">
+        <div class="mineral-chip" title="Copper — 1 pt each">
+          <svg viewBox="0 0 36 36" class="min-icon"><circle cx="18" cy="18" r="16" fill="#c47b2b" stroke="#7a3e0a" stroke-width="2"/><circle cx="18" cy="18" r="11" fill="#e09050"/><text x="18" y="23" text-anchor="middle" font-size="10" font-weight="bold" fill="#5c2800" font-family="serif">Cu</text></svg>
+          <span class="min-val" id="p2-copper">0</span>
+        </div>
+        <div class="mineral-chip" title="Iron — 2 pts each">
+          <svg viewBox="0 0 36 36" class="min-icon"><rect x="3" y="3" width="30" height="30" rx="5" fill="#5a7080" stroke="#2e4050" stroke-width="2"/><rect x="8" y="8" width="20" height="20" rx="3" fill="#7090a0"/><text x="18" y="23" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a3040" font-family="serif">Fe</text></svg>
+          <span class="min-val" id="p2-iron">0</span>
+        </div>
+        <div class="mineral-chip" title="Gold — 3 pts each">
+          <svg viewBox="0 0 36 36" class="min-icon"><polygon points="18,2 34,13 34,23 18,34 2,23 2,13" fill="#e8b820" stroke="#a07800" stroke-width="2"/><polygon points="18,8 29,16 29,22 18,30 7,22 7,16" fill="#ffd700"/><text x="18" y="23" text-anchor="middle" font-size="10" font-weight="bold" fill="#6b4e00" font-family="serif">Au</text></svg>
+          <span class="min-val" id="p2-gold">0</span>
+        </div>
+        <div class="mineral-chip" title="Diamond — 5 pts each">
+          <svg viewBox="0 0 36 36" class="min-icon"><polygon points="18,2 33,13 27,34 9,34 3,13" fill="#90d8f0" stroke="#30a8d0" stroke-width="1.5"/><polygon points="18,2 33,13 18,9 3,13" fill="#c8f0ff"/><polygon points="18,9 33,13 27,34 18,34" fill="#60c0e0"/><polygon points="18,9 3,13 9,34 18,34" fill="#a8e4f8"/></svg>
+          <span class="min-val" id="p2-diamond">0</span>
+        </div>
+        <div class="score-chip">
+          <span class="score-label">Score</span>
+          <span class="score-val" id="p2-score">0</span>
+        </div>
+      </div>
+      <div class="status-tag" id="status-p2"></div>
+    </div>
+
+  </section>
+
+  <!-- ══════════ MAIN CONTENT ══════════ -->
+  <section class="main-grid">
+
+    <!-- P1 PATH -->
+    <div class="path-col">
+      <div class="path-col-header p1-color">⚔ Player 1 Path</div>
+      <div class="path-track" id="path-p1">
+        <div class="path-empty">The dungeon stretches ahead…</div>
+      </div>
+    </div>
+
+    <!-- ACTION PANEL -->
+    <div class="action-col">
+      <div class="parchment-panel">
+        <div class="parch-ornament top-orn">⸻ ✦ ⸻</div>
+
+        <div class="message-box" id="message-box">
+          <span id="msg-icon">📜</span>
+          <span id="msg-text">Welcome, brave adventurers! Player 1 steps into the dungeon first.</span>
+        </div>
+
+        <!-- DICE DISPLAY -->
+        <div class="dice-stage" id="dice-stage" style="display:none">
+          <div class="dice-wrap">
+            <div class="dice-box" id="dice-box">
+              <div class="dice-face" id="dice-face">?</div>
+            </div>
+          </div>
+          <div class="dice-label" id="dice-label"></div>
+        </div>
+
+        <!-- TRADE PROMPT -->
+        <div class="trade-box hidden" id="trade-prompt">
+          <div class="trade-title">⚖ Trading Health Trap!</div>
+          <p class="trade-text" id="trade-prompt-text"></p>
+          <div class="trade-btns">
+            <button class="btn-swap" id="btn-trade-yes">⚡ Swap HP</button>
+            <button class="btn-decline" id="btn-trade-no">✗ Decline</button>
+          </div>
+        </div>
+
+        <button class="btn-enter-room" id="btn-next" onclick="onNextRoom()">
+          <span class="btn-sword">⚔</span>
+          <span id="btn-label">Enter Next Room — Player 1</span>
+          <span class="btn-sword">⚔</span>
+        </button>
+
+        <div class="parch-ornament bot-orn">⸻ ✦ ⸻</div>
+      </div>
+
+      <!-- LOG -->
+      <div class="chronicle-panel">
+        <div class="chronicle-title">📖 Chronicle of Events</div>
+        <div class="chronicle-log" id="event-log">
+          <div class="log-entry log-sys">The dungeon awaits… may fortune favour the bold.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- P2 PATH -->
+    <div class="path-col">
+      <div class="path-col-header p2-color">🛡 Player 2 Path</div>
+      <div class="path-track" id="path-p2">
+        <div class="path-empty">The dungeon stretches ahead…</div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ══════════ INSTRUCTIONS MODAL ══════════ -->
+  <div class="modal-bg hidden" id="modal-bg" onclick="closeInstructions(event)">
+    <div class="modal-scroll-box" id="modal-box">
+      <div class="modal-header">
+        <h2 class="modal-title">📜 Adventurer's Codex</h2>
+        <button class="modal-close-btn" onclick="closeInstructions()">✕</button>
+      </div>
+      <div class="modal-content">
+
+        <div class="codex-section">
+          <h3 class="codex-h">🎯 Objective</h3>
+          <p>Two players alternate turns exploring a 20-room dungeon each. Collect the most resources and survive to claim victory!</p>
+        </div>
+
+        <div class="codex-section">
+          <h3 class="codex-h">❤ Health & Death</h3>
+          <p>Both players start with <strong>20 HP</strong>. Dropping to 0 HP triggers death: you lose <strong>50% of all minerals</strong> and respawn at full HP. The game continues!</p>
+        </div>
+
+        <div class="codex-section">
+          <h3 class="codex-h">🗺 Room Types</h3>
+          <div class="codex-rooms">
+            <div class="codex-room cr-enemy">
+              <div class="cr-tag">⚔ Enemy Rooms — 30% chance</div>
+              <table class="codex-table">
+                <tr><td>🧌 Troll (40%)</td><td>d3 damage</td><td>drops Copper / Iron</td></tr>
+                <tr><td>🗿 Golem (30%)</td><td>d5 damage</td><td>drops Iron / Copper</td></tr>
+                <tr><td>🧙 Witch (20%)</td><td>d7 damage</td><td>drops Iron / Gold / Diamond</td></tr>
+                <tr><td>🐍 Naga (10%)</td><td>d10 damage</td><td>drops Gold / Diamond</td></tr>
+              </table>
+            </div>
+            <div class="codex-room cr-food">
+              <div class="cr-tag">🍖 Food Rooms — 30% chance</div>
+              <table class="codex-table">
+                <tr><td>🍌 Banana (40%)</td><td>Heals d3 HP</td></tr>
+                <tr><td>🐟 Salmon (30%)</td><td>Heals d5 HP</td></tr>
+                <tr><td>🥩 Steak (20%)</td><td>Heals d7 HP</td></tr>
+                <tr><td>🥧 Pie (10%)</td><td>Heals d10 HP</td></tr>
+              </table>
+            </div>
+            <div class="codex-room cr-mineral">
+              <div class="cr-tag">💎 Mineral Rooms — 25% chance</div>
+              <table class="codex-table">
+                <tr><td>🟤 Copper (40%)</td><td>+1 point</td></tr>
+                <tr><td>⚙ Iron (30%)</td><td>+2 points</td></tr>
+                <tr><td>🟡 Gold (20%)</td><td>+3 points</td></tr>
+                <tr><td>💠 Diamond (10%)</td><td>+5 points</td></tr>
+              </table>
+            </div>
+            <div class="codex-room cr-trap">
+              <div class="cr-tag">⚠ Trap Rooms — 15% chance</div>
+              <table class="codex-table">
+                <tr><td>☠ Poison</td><td>2 dmg/turn × 3 turns</td></tr>
+                <tr><td>👜 Mimic</td><td>Lose 25% of minerals</td></tr>
+                <tr><td>🪨 Falling Rocks</td><td>Instant 5 damage</td></tr>
+                <tr><td>🔄 Trading Health</td><td>Opponent may swap HP</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="codex-section">
+          <h3 class="codex-h">🏆 Victory</h3>
+          <p>After both players clear 20 rooms, scores are tallied:<br>
+          <strong>Copper × 1 + Iron × 2 + Gold × 3 + Diamond × 5</strong><br>
+          Highest score wins the dungeon!</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ GAME OVER ══════════ -->
+  <div class="gameover-screen hidden" id="game-over">
+    <div class="gameover-box">
+      <div class="go-ornament">— ✦ —</div>
+      <h2 class="go-title" id="winner-title">Victory!</h2>
+      <p class="go-desc" id="winner-desc"></p>
+      <div class="go-scores">
+        <div class="go-score-card p1-gc">
+          <div class="go-crest">⚔</div>
+          <div class="go-pname p1-color">Player 1</div>
+          <div class="go-pts" id="final-score-p1">0</div>
+          <div class="go-ptlabel">points</div>
+        </div>
+        <div class="go-vs">VS</div>
+        <div class="go-score-card p2-gc">
+          <div class="go-crest">🛡</div>
+          <div class="go-pname p2-color">Player 2</div>
+          <div class="go-pts" id="final-score-p2">0</div>
+          <div class="go-ptlabel">points</div>
+        </div>
+      </div>
+      <div class="go-ornament">— ✦ —</div>
+      <button class="btn-enter-room" style="margin-top:1.5rem" onclick="location.reload()">
+        <span class="btn-sword">⚔</span> Play Again <span class="btn-sword">⚔</span>
+      </button>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
